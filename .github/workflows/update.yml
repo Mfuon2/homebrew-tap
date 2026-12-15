@@ -1,0 +1,30 @@
+name: Update Dataz casks
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: dataz-casks
+
+jobs:
+  refresh:
+    if: github.repository == 'Mfuon2/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Verify release downloads and generate casks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 update.py
+      - name: Publish changed casks
+        run: |
+          set -euo pipefail
+          for file in Casks/*.rb; do ruby -c "$file"; done
+          git add Casks
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Dataz release checksums and versions"
+          git push origin HEAD:main
