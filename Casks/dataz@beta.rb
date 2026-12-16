@@ -13,4 +13,5 @@ cask "dataz@beta" do
   conflicts_with cask: "dataz"
 
   app "dataz.app"
+  command_wrapper "dataz", executable: "/usr/bin/open", args: ["-a", "#{appdir}/dataz.app"]
 end
