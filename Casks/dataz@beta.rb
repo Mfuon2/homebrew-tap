@@ -1,9 +1,9 @@
 cask "dataz@beta" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.6.79-beta.20261215.2"
-  sha256 arm:   "506ac15716eceb5444c4b2f127386484cace6c2a77734319e2918cd56f23ca62",
-         intel: "28d6ca0483c8a163e4e9a31f038b92d476f5ceedc1c43f9d442e1071401701f2"
+  version "0.6.80-beta.20261216.3"
+  sha256 arm:   "98020388a07d651a38ceb1de30429865c4a59950bd36c8142d4a786240b4ca84",
+         intel: "e04ccfe33735f69dd2ff7bb28781a016b90f85dae3bec379bdff7be9a7688862"
 
   url "https://github.com/Mfuon2/dataz/releases/download/v#{version}/dataz_#{version}_#{arch}.dmg"
   name "Dataz"
